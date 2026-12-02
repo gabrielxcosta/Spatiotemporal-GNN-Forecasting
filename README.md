@@ -103,7 +103,7 @@ Given a graph
 with $`N = \lvert \mathcal{V} \rvert`$ nodes and a temporal context of length $`L`$, the objective is to predict the next $`H`$ observations at each node:
 
 ```math
-\widehat{\mathbf{Y}}_{t+1:t+H}
+\widehat{\mathbf{X}}_{t+1:t+H}
 =
 f_{\theta}\left(
 \mathbf{X}_{t-L+1:t},
