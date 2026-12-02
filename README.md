@@ -96,21 +96,20 @@ Dataset preprocessing is available in [loaders/](loaders/). Some large or extern
 
 Given a graph
 
-$$
-\mathcal{G}=(\mathcal{V},\mathcal{E}),
-$$
+```math
+\mathcal{G} = (\mathcal{V}, \mathcal{E}),
+```
 
-with $N=|\mathcal{V}|$ nodes and a temporal context of length $L$, the objective is to predict the next $H$ observations at each node:
+with $`N = \lvert \mathcal{V} \rvert`$ nodes and a temporal context of length $`L`$, the objective is to predict the next $`H`$ observations at each node:
 
-$$
+```math
 \widehat{\mathbf{Y}}_{t+1:t+H}
 =
-f_{\theta}
-\left(
+f_{\theta}\left(
 \mathbf{X}_{t-L+1:t},
 \mathcal{G}
 \right).
-$$
+```
 
 The benchmark evaluates the interaction between graph structure, temporal context, forecasting horizon, input representation, and architectural design.
 
@@ -118,16 +117,16 @@ The benchmark evaluates the interaction between graph structure, temporal contex
 
 | Representation | Input shape | Effective temporal support |
 |---|---|---|
-| Scalar | $(B,L,N,1)$ | $L$ |
-| Lagged | $(B,L,N,L)$ | Up to $2L-1$ |
+| Scalar | $`(B, L, N, 1)`$ | $`L`$ |
+| Lagged | $`(B, L, N, L)`$ | Up to $`2L-1`$ |
 
-Here, $B$ denotes batch size, $L$ the external temporal context, and $N$ the number of nodes.
+Here, $`B`$ denotes batch size, $`L`$ the external temporal context, and $`N`$ the number of nodes.
 
 The lagged representation exposes additional historical observations through node-level feature vectors. Consequently, comparisons between representations account for differences in effective temporal support.
 
 ### Forecasting Regimes
 
-| Regime | Context $L$ | Horizon $H$ | Input projection |
+| Regime | Context $`L`$ | Horizon $`H`$ | Input projection |
 |---|---|---|---|
 | `short-mid` | 2, 4, 8, 12 | 1, 5, 10 | Enabled |
 | `long` | 50 | 20 | Enabled |
@@ -156,8 +155,8 @@ The input-projection ablation uses paired `_w.py` implementations to investigate
 | Validation split | 15% |
 | Test split | 15% |
 | Optimizer | AdamW |
-| Learning rate | $10^{-3}$ |
-| Weight decay | $10^{-4}$ |
+| Learning rate | $`10^{-3}`$ |
+| Weight decay | $`10^{-4}`$ |
 | Batch size | 32 |
 | Dropout | 0.2 |
 | Edge dropout | 0.1 |
@@ -178,7 +177,7 @@ The public forecasting runner currently uses the first graph snapshot as its fix
 - Mean Squared Error (MSE).
 - Mean Absolute Error (MAE).
 - Mean Absolute Percentage Error (MAPE).
-- Global and horizon-wise coefficient of determination ($R^2$).
+- Global and horizon-wise coefficient of determination ($`R^{2}`$).
 - Computational runtime.
 
 RMSE is the primary predictive metric.
