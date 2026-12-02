@@ -64,8 +64,6 @@ GCN-Lag and GCN-Lag-Identity isolate the contribution of inter-node communicatio
 
 All implementations are available in [models/baseline/](models/baseline/).
 
-> The public experiment runner currently registers Persistence, Seasonal Persistence, Least Squares, and xLSTM. Additional baseline implementations are available but are not yet integrated into the public CLI.
-
 ## Datasets
 
 | Dataset | Domain |
