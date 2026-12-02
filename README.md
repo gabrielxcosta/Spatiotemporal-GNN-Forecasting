@@ -85,10 +85,12 @@ All implementations are available in [models/baseline/](models/baseline/).
 | Windmill Output Small | Wind energy |
 | Windmill Output Medium | Wind energy |
 | Windmill Output Large | Wind energy |
+| [US Influenza](data/us_influenza.json) | Epidemiology |
+| [Japan Influenza](data/japan_influenza.json) | Epidemiology |
+| [Traffic Flow (Northern Virginia)](data/traffic_flow.json) | Traffic forecasting |
+| [Ireland Wind](data/ireland_wind.json) | Meteorology |
 
 Dataset availability, characterization coverage, and completed forecasting experiments may differ.
-
-AQI437 is included in the characterization scope. Windmill configurations are registered in the forecasting runner, but their loader is not currently distributed in the public repository.
 
 Dataset preprocessing is available in [loaders/](loaders/). Some large or externally distributed data files must be obtained separately.
 
